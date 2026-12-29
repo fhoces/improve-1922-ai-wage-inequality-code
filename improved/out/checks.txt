@@ -1,0 +1,28 @@
+PASS	T1 cells in the sample	ours: 664	target: 664
+PASS	T1 groups and countries	ours: 36 x 19	target: 36 x 19
+PASS	T1 cells dropped, by reason	ours: {'no exposure value': 10, 'no wage cell in both years': 10}	target: 10 no wage cell, 10 no exposure
+PASS	T2 planted slope col1	ours: -0.200004	target: -0.2
+PASS	T2 planted slope col3	ours: -0.120004	target: -0.12
+PASS	T2 planted slope col5	ours: -0.08	target: -0.08
+PASS	T3 same cells as the separate implementation	ours: 664	target: 664
+PASS	T3 largest gap in y per cell	ours: 5.00e-16	target: < 1e-9
+PASS	T3 largest gap in d_9050 per cell	ours: 4.27e-16	target: < 1e-9
+PASS	T3 largest gap in d_5010 per cell	ours: 3.54e-16	target: < 1e-9
+PASS	T3 largest gap in exposure per cell	ours: 2.22e-16	target: < 1e-9
+PASS	T4 col1 coefficient vs statsmodels	ours: -0.200003599	target: -0.200003599
+PASS	T4 col1 robust s.e. vs statsmodels HC1	ours: 4.510183e-06	target: 4.510183e-06
+PASS	T4 col3 coefficient vs statsmodels	ours: -0.120003664	target: -0.120003664
+PASS	T4 col3 robust s.e. vs statsmodels HC1	ours: 2.779892e-06	target: 2.779892e-06
+PASS	T4 col5 coefficient vs statsmodels	ours: -0.079999934	target: -0.079999934
+PASS	T4 col5 robust s.e. vs statsmodels HC1	ours: 4.537084e-06	target: 4.537084e-06
+PASS	T4 s.d. of exposure	ours: 0.255914296	target: 0.255914296
+PASS	T5 Germany 2014 bound = 1/4 of the median (design)	ours: 6.064021	target: 6.064021
+PASS	T5 bound = 4/5 of the minimum wage, largest gap	ours: 1.8e-15	target: < 1e-9
+PASS	T6 percentile, equal weights at a tie	ours: 2.5	target: 2.5
+PASS	T6 percentile, weighted	ours: 2.0	target: 2
+PASS	T6 percentile, P10 of ten	ours: 1.5	target: 1.5
+PASS	T6 CPS crosswalk split of weight 4 (11: 2, 24: 1, 33: 1)	ours: {11: 2.0, 24: 1.0, 33: 1.0}	target: {11: 2.0, 24: 1.0, 33: 1.0}
+PASS	T6 CPS weekly 800.00 dollars over 40 hours, self-employed out	ours: [20.0]	target: [20.0]
+PASS	T7 0.176 x 0.0850 in percentage points rounds to the printed 1.5	ours: 1.496	target: 1.5
+PASS	T7 one s.d. conversion in the output	ours: -5.118378018	target: -5.118378018
+27 of 27 pass

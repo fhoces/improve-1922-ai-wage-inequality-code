@@ -1,0 +1,6 @@
+file	address	date	sha256
+(none held) SES microdata 2014 and 2018, 18 countries	Eurostat, microdata for scientific purposes, on application by a recognised research body	-	-
+(none fetched) CPS basic monthly files 2014 and 2018	Census Bureau, public (https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html)	-	-
+(none fetched) Census 2010 occupation codes to SOC 2010; SOC 2010 to ISCO-08	Census Bureau; Bureau of Labor Statistics (bls.gov refuses scripts: for the browser)	-	-
+(none fetched) hourly minimum wage by country and year	Eurostat earn_mw_cur (monthly, to convert); OECD minimum wage data; US federal 7.25 dollars	-	-
+(none held) exposure to AI by country and ISCO-08 two-digit group	output of the census project's code for study 1835 or 5377; needs the companion authors' unpublished link of abilities to tasks	-	-

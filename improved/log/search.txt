@@ -1,0 +1,6 @@
+Materials search, Tue Dec 29 00:11:03 PST 2026
+- gh search repos "AI wage inequality OECD": 0 results.
+- gh search repos "Georgieff": 2 results, neither the author's (a personal website repository of another person, a profile repository).
+- python3 tools/datacite_search.py (study 1922): 1 study, 0 candidates (log/datacite.tsv).
+Earlier, at scoring (22-23 December 2026): publisher's page, Crossref, IDEAS, programme page, GitHub, Zenodo, Hugging Face, DataCite:
+nothing; the journal supplement of the companion study (Georgieff and Hyee) read on 23 December: no exposure scores.

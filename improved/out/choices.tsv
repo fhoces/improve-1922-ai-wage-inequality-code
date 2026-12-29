@@ -1,0 +1,19 @@
+choice	setting	default	alternatives	place in the paper
+Hourly wage in SES	ses.earnings_month / ses.hours_month	gross earnings of the reference month divided by paid hours of that month (Eurostat's definition of hourly earnings)	none coded	Section 2.2, p. 15: "Gross hourly wage data"; no formula given
+Column names of SES and CPS records	ses, cps	SES checked against Eurostat's SES 2018 transmission format (B23, B32, B42 earnings of the month, B52 weight; B43 is the hourly figure, moved to B42 by the second check); CPS unverified	to be set by whoever holds the files	not stated
+CPS sample	cps.eligible, cps.class_of_worker	outgoing rotation groups (earnings eligible), wage and salary workers	none coded	Section 2.2 and note 8, p. 15-16: employees only; CPS files and months not stated
+CPS hourly wage	cps.*	hourly earnings for hourly paid workers, else weekly earnings / usual weekly hours; "hours vary" dropped; allocated earnings kept; top codes as coded	none coded	not stated
+Occupation of US records	cps.crosswalk, crosswalk_split	Census 2010 codes to SOC 2010 to ISCO-08, weight split equally over links	first link only	note 12, p. 24: ISCO-08 two digits; crosswalk not stated
+Survey weights in the percentiles	use_weights	used (SES grossing-up factor, CPS outgoing rotation weight)	unweighted	not stated
+Percentile definition	pctile_method	Stata weighted definition	numpy linear, unweighted	not stated
+Lower bound	lower_bound, mw_share, median_share	wages below the bound set to the bound	drop; none	note 7, p. 16: "corrected by taking 4/5 of the minimum wage, or 1/4 of the median wage if there is no national minimum wage in the country, as the lower bound"
+Median for the 1/4 rule	(code)	weighted median of all employees of the country and year, before correction	none coded	note 7, p. 16; population of the median not stated
+Countries without a national minimum wage	min_wage.csv (blank)	as in the input file; expected DK, FI, IT, NO, SE both years and DE 2014	none	note 7, p. 16
+Minimum cell size	min_records_cell	1 record in each year	any number	not stated; 20 of the 684 cells are absent (p. 15 and Table 4.3)
+Inequality measure	inequality	P90/P10	P90/P50, P50/P10 (columns 3 and 5 are also written)	Section 2.2, p. 20; Table 4.3
+Change	(code)	log of the 2018 ratio minus log of the 2014 ratio	none	Equation 2, p. 26; Table 4.3 header
+Occupations in the sample	excluded_isco2	43 ISCO-08 sub-major groups minus 01-03 (armed forces), 25 and 35 (IT), 63 and 95: 36 groups	keep IT groups	note 5, p. 15 (IT excluded); 36 names of Figures 2.1 and 2.5; the last two are our inference, as in the census code for studies 1835 and 5377
+Exposure to AI	exposure.csv, expo_merge	input by country and occupation, output of the census code for the companion study; merged on country and occupation	occupation only	Section 2.1, p. 15: from Georgieff and Hyee (2021)
+Exposure scaling	scale_over	0 to 1 over the cells of the regression sample	over every cell of the exposure file	not stated in this paper; as in the census code for 1835 and 5377
+Regression	regression_weights, se_type	OLS, country dummies, unweighted, HC1 robust errors	classical errors	Equation 2, p. 26; Table 4.3 note ("Robust standard errors"); Table A A.1 column 6 is the weighted variant
+One standard deviation	sd_ddof	s.d. of scaled exposure over the sample cells, ddof 1	ddof 0	p. 30-31; s.d. not printed (0.176 implied)

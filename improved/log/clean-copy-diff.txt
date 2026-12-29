@@ -1,0 +1,10 @@
+clean copy in a new temporary folder, Tue Dec 29 00:10:44 PST 2026
+identical: out/checks.txt
+identical: out/planted.txt
+identical: out/test_run/table43.txt
+identical: out/test_run/cells.csv
+made-up files compared:       66
+
+second check, clean copy after the fix of ses.earnings_month (B43 -> B42) and the made-up SES columns (A11, B42, B43 added), Tue Dec 29 00:18:24 PST 2026
+identical to the files before the fix: out/checks.txt, out/planted.txt, out/test_run/table43.txt, out/test_run/cells.csv, out/test_run/lower_bounds.csv
+the old reading (B43 as monthly earnings) now fails 13 of 27 tests

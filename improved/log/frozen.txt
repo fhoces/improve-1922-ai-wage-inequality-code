@@ -1,0 +1,91 @@
+Frozen note, study 1922, "Artificial Intelligence and Wage Inequality" (Georgieff, OECD Artificial Intelligence Papers No. 13, 2024)
+Clock (date, as printed): Tue Dec 29 00:05:20 PST 2026
+
+VERSION. OECD Artificial Intelligence Papers No. 13, April 2024, doi 10.1787/bf98a45c-en (the version scored; PDF 37 pages).
+
+MAIN NUMBER. Table 4.3, column 1 (p. 30): dependent variable the 2014-18 log change in the P90/P10 ratio of gross hourly
+wages within a country-occupation cell; coefficient on exposure to AI -0.0850 (robust s.e. 0.0350), no controls, country
+fixed effects, N = 664 cells, R2 0.216. Side numbers: text p. 30-31, one standard deviation more exposure goes with
+"1.5 percentage points lower growth in the P90/P10 ratio" (s.d. not printed; 0.015 / 0.085 = 0.176 implied); mean growth of
+P90/P10 over the 664 cells -2.4% (p. 31; p. 20 says -2.3% for all cells). Neighbours: column 3 (P90/P50) -0.0491 (0.0270),
+column 5 (P50/P10) -0.0359 (0.0240), same N.
+Already seen before any run: every printed number of Tables 4.1 to 4.5 and A A.1 (read in the paper and the triage).
+No result of ours exists. Nothing of ours can be compared with these numbers (see GATE).
+
+GATE (route). Route 3 of the note of 28 December: level 4 at most. Reasons, each sufficient:
+ (1) Wage records. The 18 European countries need the EU Structure of Earnings Survey (SES) microdata 2014 and 2018,
+     which Eurostat releases only to recognised research bodies on application (a form). Eurostat's free SES tables are
+     not by two-digit ISCO-08 and country with deciles, as far as known to us (not checked here). The US Current
+     Population Survey (CPS) basic monthly files are public (Census Bureau), but alone they give 36 of 664 cells.
+ (2) Exposure to AI by country and occupation. The paper takes it from Georgieff and Hyee (2021), census study 1835,
+     whose step is described but whose scores and hand-made link of abilities to PIAAC tasks are not published
+     (the journal supplement was read on 23 December 2026: no scores). The census project already wrote code for that
+     step (public repositories improve-1835-ai-employment-cross-country-code and improve-5377-workers-most-affected-by-ai-code).
+     Here exposure enters as an input file by country and occupation, the output of that code. Only the inputs of a stated
+     step are missing, so the build goes on at 4 (precedents 1892, 3485; and 1835, 5377 for this very exposure).
+ (3) Materials search, 29 December 2026: gh search repos (title words; author name): nothing of the author;
+     tools/datacite_search.py 1922: 0 candidates. No package since the score of 23 December.
+So: code of ours, from the records the paper describes (SES and CPS person records) to Table 4.3 column 1, tested on
+made-up files. Mark: "our code, never run on the authors' data".
+
+MATCH RULE (if a holder of the SES microdata ever runs it): within 4 percent in levels and the same direction; AND, when
+the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed
+digits. Both conditions hold together. For column 1: -0.0850 needs a value in [-0.0884, -0.0816] that rounds to -0.0850
+at four decimals, i.e. in [-0.08505, -0.08495); N exactly 664; s.e. reported beside it. Side number: s.d. times
+coefficient must round to 1.5 (percentage points, negative sign). A side number that misses while the main output
+matches keeps the level.
+
+INPUTS (none fetched in this build)
+ - SES microdata 2014 and 2018, 18 countries (BE CZ DK EE FI FR DE EL HU IT LT NL NO PL SI SK ES SE): Eurostat, on
+   application. Column names in settings are unverified (written from public documentation as known to us).
+ - CPS basic monthly files, January to December 2014 and 2018, outgoing rotation groups: Census Bureau, public.
+   Column names in settings are unverified.
+ - Crosswalks: Census 2010 occupation codes to SOC 2010 (Census Bureau), SOC 2010 to ISCO-08 (BLS). Public.
+ - Hourly minimum wage by country and year, national currency of the wage records: Eurostat earn_mw_cur (monthly,
+   to be converted), OECD minimum wage database; US federal 7.25 dollars. Public; not fetched.
+ - Exposure to AI by country and ISCO-08 two-digit group: output of the census project's code for study 1835 or 5377.
+
+STEPS (each a function of code/chain.py)
+ W1. SES records: hourly wage per employee = gross earnings in the reference month / paid hours in the reference month
+     (Eurostat's definition of hourly earnings), weight = grossing-up factor for employees. Occupation = ISCO-08 2 digits.
+ W2. CPS records: outgoing rotation groups (earnings eligible), wage and salary workers (class of worker 1 to 5),
+     hourly wage = hourly earnings for hourly paid workers, else weekly earnings / usual weekly hours; weight = outgoing
+     rotation weight; all 12 months pooled per year. Occupation: Census 2010 code -> SOC 2010 -> ISCO-08, equal split of the
+     weight over several links; ISCO-08 two digits = first two digits.
+ W3. Lower bound (note 7, p. 16): wages below 4/5 of the hourly national minimum wage are set to that value; where the
+     country has no national minimum wage that year, the bound is 1/4 of the weighted median hourly wage of the
+     country and year (all employees in the records).
+ W4. Percentiles P10, P50, P90 of the corrected hourly wage by country, two-digit occupation and year, weighted.
+ W5. y = ln(P90/P10) in 2018 minus ln(P90/P10) in 2014 (log change, p. 26 Equation 2 and Table 4.3 header).
+ S1. Sample: 19 countries times 36 groups (the 43 ISCO-08 sub-major groups minus armed forces 01 02 03, IT 25 and 35
+     (note 5, p. 15), subsistence workers 63 and street vendors 95, which are absent from the 36 names of Figures 2.1 and
+     2.5 and the same 36 as in the census code for 1835 and 5377); a cell needs records in both years and an exposure value.
+ E1. Exposure: scaled 0 to 1 over the cells of the sample (as in the census code for 1835 and 5377).
+ R1. OLS of y on exposure and country dummies, unweighted (Table A A.1 column 6 is the weighted variant), robust HC1
+     standard errors (Stata "robust"); R2 of that regression.
+ R2. Side: s.d. of exposure over the sample cells (ddof 1) times the coefficient; mean of y over the cells.
+
+CHOICES THE PAPER LEAVES OPEN (default first; each a key of code/settings.json)
+ - Hourly wage in SES: earnings / paid hours of the reference month (Eurostat definition). Alternative: none tried.
+ - Survey weights in the percentiles: used (grossing-up factor; CPS outgoing rotation weight). Reason: deciles of the
+   population of employees. Alternative: unweighted.
+ - Percentile definition: Stata's weighted definition (summarize, detail / _pctile): with cumulative weight W_i and
+   P = p * W, the value x_i of the first i with W_i > P; if W_i equals P, the mean of x_i and x_(i+1). Reason: OECD work
+   of this kind is usually in Stata. Alternative: numpy linear on unweighted values.
+ - Lower bound: bottom-code (set to the bound), not drop. Reason: "corrected by taking ... as the lower bound".
+ - Median for the 1/4 rule: weighted median of all employees of the country and year, before any correction.
+ - Countries without a national minimum wage: as given in the minimum wage input (blank = none). Expected: DK, FI, IT,
+   NO, SE in both years, DE in 2014 (its minimum wage began in 2015).
+ - Minimum cell size: none beyond at least one record in each year. The 20 absent cells (684 - 664) are not named in
+   the paper.
+ - CPS: records with "hours vary" dropped when weekly earnings are used; allocated earnings kept; top-coded weekly
+   earnings kept as coded; implied decimals (2 for earnings, 4 for weights) as in the public files.
+ - Crosswalk: equal split of a record's weight over all links (as in the census code for 5377).
+ - Exposure scaling 0 to 1 over the sample cells; s.d. with ddof 1.
+ - Standard errors HC1.
+
+TESTS THAT MUST FAIL (planted errors, each to be caught by at least one test)
+ P1 no lower bound; P2 minimum wage bound used where the country has none (DE 2014); P3 unweighted percentiles;
+ P4 IT occupations kept in the sample; P5 classical standard errors; P6 change of P90/P50 used in place of P90/P10;
+ P7 exposure merged on occupation only (first country's values for all); P8 CPS weekly earnings not divided by hours.
+Printed targets live in test/ only; none are in code/ or in the made-up file generator.
