@@ -5,8 +5,8 @@
 | Study | Artificial Intelligence and Wage Inequality |
 | Authors | Alexandre Georgieff, 2024 |
 | Version used | OECD Artificial Intelligence Papers No. 13, April 2024, https://doi.org/10.1787/bf98a45c-en |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: the code now exists; it cannot run, because the wage records of 18 of the 19 countries need an application to Eurostat and the exposure scores of the companion study are not published; mark "our code, never run on the author's data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: the code now exists; it cannot run, because the wage records of 18 of the 19 countries need an application to Eurostat and the exposure scores of the companion study are not published; mark "our code, never run on the author's data" |
 | Date | 29 December 2026 |
 | Done by | Opus 5.5 (search, code and tests), under the census project's improvement protocol |
 | Cost | 5.01 dollars at API list prices: 2.89 for the searches, the code and its checks and 2.12 for the second check and this repository |
